@@ -1,6 +1,6 @@
 """4 Números · actualizador automático.
 
-Modos:  prices (cada día laborable: solo cotizaciones, 16 peticiones)
+Modos:  prices (cada día laborable: solo cotizaciones, una petición por empresa)
         filings (cada sábado: detecta cuentas nuevas y recalcula solo esas empresas)
         full    (manual: refresco completo por rotación, como antes)
 
@@ -57,6 +57,21 @@ def f(x):
         return None
 
 
+class Limite(RuntimeError):
+    """Alpha Vantage no acepta más peticiones hoy desde esta máquina."""
+
+
+# El límite gratuito parece aplicarse también por dirección IP, y las máquinas de GitHub la comparten con otros usuarios.
+# Por eso el flujo hace hasta 3 intentos, cada uno en una máquina nueva, y cada intento solo pide lo que falta.
+INTENTO, INTENTOS = int(os.environ.get("INTENTO", "1")), int(os.environ.get("INTENTOS", "1"))
+QUOTES = HERE / "quotes.json"        # última vez que se descargó cada cotización
+
+
+def bloqueado(d):
+    t = str(d).lower()
+    return "standard api rate limit" in t or "detected your api key" in t
+
+
 def get(function, symbol, key):
     p = CACHE / f"{symbol}_{function}.json"
     url = "https://www.alphavantage.co/query?" + urllib.parse.urlencode(
@@ -68,6 +83,8 @@ def get(function, symbol, key):
             p.write_text(json.dumps(d))
             time.sleep(1.2)          # límite: 1 petición por segundo
             return d
+        if bloqueado(d):
+            raise Limite(f"{symbol} {function}")
         time.sleep(15)
     if p.exists():                   # si falla, usa la última descarga buena
         return json.loads(p.read_text())
@@ -203,13 +220,17 @@ def save_data(payload, before):
 def quote_only(sym, key):
     url = "https://www.alphavantage.co/query?" + urllib.parse.urlencode(
         {"function": "GLOBAL_QUOTE", "symbol": sym, "apikey": key})
-    with urllib.request.urlopen(url, timeout=60) as r:
-        d = json.load(r)
-    time.sleep(1.2)
-    q = d.get("Global Quote") or {}
-    if not q.get("05. price"):
-        raise RuntimeError(str(d)[:120])
-    return q
+    for _ in range(3):
+        with urllib.request.urlopen(url, timeout=60) as r:
+            d = json.load(r)
+        time.sleep(1.2)
+        q = d.get("Global Quote") or {}
+        if q.get("05. price"):
+            return q
+        if bloqueado(d):
+            raise Limite(sym)
+        time.sleep(5)
+    raise RuntimeError(str(d)[:120])
 
 
 def apply_price(c, q):
@@ -234,19 +255,41 @@ def prices():
     key = os.environ.get("ALPHAVANTAGE_KEY") or sys.exit("Falta ALPHAVANTAGE_KEY")
     data = load_data()
     before = json.loads(json.dumps(data))
-    ok = fail = 0
-    for c in data["companies"]:
+    try:
+        seen = json.loads(QUOTES.read_text())
+    except Exception:
+        seen = {}
+    now = time.time()
+    todo = [c for c in data["companies"] if INTENTO == 1 or now - seen.get(c["symbol"], 0) > 3 * 3600]
+    if not todo:
+        print("Todo al día: el intento anterior lo completó."); return
+    ok, cortado = 0, False
+    for c in todo:
         try:
-            apply_price(c, quote_only(c["symbol"], key)); ok += 1
+            apply_price(c, quote_only(c["symbol"], key)); seen[c["symbol"]] = int(now); ok += 1
+        except Limite:
+            cortado = True; print("Límite de Alpha Vantage en", c["symbol"]); break
         except Exception as e:
-            fail += 1; print("FALLO", c["symbol"], str(e)[:100])
-            if "rate limit" in str(e).lower() or "per day" in str(e).lower():
-                print("Límite diario alcanzado; se conserva el resto."); break
-    print(f"cotizaciones: {ok} ok, {fail} fallos")
-    if ok == 0:
-        sys.exit("Ninguna cotización actualizada (¿festivo o límite de la API?).")
-    data["updated"] = datetime.date.today().isoformat()
-    save_data(data, before)
+            print("FALLO", c["symbol"], str(e)[:100])
+    print(f"cotizaciones: {ok} de {len(todo)}, intento {INTENTO} de {INTENTOS}")
+    if ok:
+        data["updated"] = datetime.date.today().isoformat()
+        QUOTES.write_text(json.dumps(seen, indent=1, sort_keys=True))
+        save_data(data, before)
+    if ok < len(todo):
+        falta(data, cortado)
+
+
+def falta(data, cortado):
+    """Avisa sin marcar error si un precio se retrasa un día; marca error solo si los datos ya son viejos."""
+    motivo = "límite de Alpha Vantage" if cortado else "descarga incompleta"
+    if INTENTO < INTENTOS:
+        print(f"::notice::{motivo}: se reintenta en otra máquina"); return
+    vieja = min(c["price_date"] for c in data["companies"])
+    dias = (datetime.date.today() - datetime.date.fromisoformat(vieja)).days
+    if dias > 5:
+        sys.exit(f"Hay cotizaciones de hace {dias} días ({vieja}). Revisa la clave de Alpha Vantage.")
+    print(f"::warning::{motivo}: la web conserva los precios del {vieja} y se actualizará en la próxima ejecución")
 
 
 def filings():
@@ -259,6 +302,7 @@ def filings():
         state = json.loads(STATE.read_text())
     except Exception:
         state = {}
+    before_state = dict(state)
     meta = {c[0]: c for c in COMPANIES}
     by = {c["symbol"]: c for c in data["companies"]}
     used = 0
@@ -281,7 +325,7 @@ def filings():
             used += cost; print("FALLO alta", sym, str(e)[:100])
     order = sorted(by, key=lambda s: state.get(s, ""))     # primero las comprobadas hace más tiempo
     for sym in order:
-        if sym not in meta:
+        if sym not in meta or (INTENTO > 1 and state.get(sym) == today):
             continue
         if used + 1 > BUDGET:
             print("Presupuesto agotado; el resto se comprueba el próximo sábado."); break
@@ -303,6 +347,9 @@ def filings():
             used += cost
             by[sym].clear(); by[sym].update(r)
             print("NUEVAS CUENTAS", sym, newest)
+        except Limite as e:
+            state[sym] = before_state.get(sym, "")
+            print("Límite de Alpha Vantage en", e); print("::notice::se sigue en otra máquina o el próximo sábado"); break
         except Exception as e:
             print("FALLO", sym, str(e)[:100])
     STATE.write_text(json.dumps(state, indent=1, sort_keys=True))

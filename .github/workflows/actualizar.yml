@@ -20,9 +20,16 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    strategy:                       # hasta 3 intentos seguidos, cada uno en una máquina (y una IP) nueva
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        intento: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: main                 # parte de lo que ya haya guardado el intento anterior
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Elegir modo
@@ -35,13 +42,15 @@ jobs:
       - name: Ejecutar
         env:
           ALPHAVANTAGE_KEY: ${{ secrets.ALPHAVANTAGE_KEY }}
+          INTENTO: ${{ matrix.intento }}
+          INTENTOS: 3
         run: python auto/update.py ${{ steps.m.outputs.mode }}
       - name: Guardar cambios
         run: |
           git config user.name "4n-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data.js
-          [ -f auto/state.json ] && git add auto/state.json || true
+          for f in auto/state.json auto/quotes.json; do [ -f "$f" ] && git add "$f" || true; done
           if git diff --cached --quiet; then echo "Nada que publicar"; else
             git commit -m "Datos automaticos (${{ steps.m.outputs.mode }}) $(date -u +%F)"
             git push
