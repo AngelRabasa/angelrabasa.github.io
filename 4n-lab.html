@@ -14,6 +14,8 @@
 <script>addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)try{sessionStorage.setItem("n4vt",e.clientX+","+e.clientY)}catch(_){}},true);addEventListener("pagereveal",function(){try{var v=(sessionStorage.getItem("n4vt")||"").split(",");if(v.length===2){document.documentElement.style.setProperty("--vx",v[0]+"px");document.documentElement.style.setProperty("--vy",v[1]+"px")}}catch(_){}});</script>
 
 <meta name="description" content="An interactive lab for company valuation. Change sales, margins and the share price and watch the four numbers move. See what the market is pricing in, and the odds that a price is a bargain.">
+<link rel="canonical" href="https://angelrabasa.github.io/4n-lab.html">
+<meta name="author" content="Angel Rabasa Carpio">
 <meta property="og:url" content="https://angelrabasa.github.io/4n-lab.html">
 <meta property="og:title" content="The Lab · 4 Numbers · Angel Rabasa Carpio">
 <meta property="og:description" content="Stress-test a company. Reverse-engineer the price. Run 4,000 scenarios in your browser.">
@@ -774,6 +776,7 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
   </nav>
 </header>
 
+<noscript><p style="padding:20px;text-align:center">This site calculates everything in your browser, so it needs JavaScript turned on.</p></noscript>
 <main id="top">
   <section class="lab-hero gut">
     <div class="wrap">
@@ -867,13 +870,13 @@ input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:4
         <div class="step"><small>Step 3</small><h3>Value the cash flows</h3><p>Ten years of free cash flow growing at your rate, plus a terminal value, discounted to today. The starting point is the average of three years to smooth one-offs.</p><div class="eq">V = &Sigma; FCF(1+g)<sup>t</sup>/(1+r)<sup>t</sup> + TV</div></div>
         <div class="step"><small>Step 4</small><h3>Reverse the model</h3><p>For the expectations chart I solve for the growth rate that makes value equal the price, by bisection.</p><div class="eq">find g such that V(g) = price</div></div>
         <div class="step"><small>Step 5</small><h3>Add uncertainty</h3><p>Growth and the discount rate are drawn from bell curves around your assumptions, 4,000 times. The odds are the share of draws where value is above price.</p><div class="eq">g ~ N(g0, &sigma;), r ~ N(r0, 0.75%)</div></div>
-        <div class="step"><small>Step 6</small><h3>Score and judge</h3><p>The same zones as the Scorecard: net margin 5% / 15%, ROE 8% / 15%, FCF margin 3% / 10%, price against value &minus;20% / +10%.</p><div class="eq">verdict = f(four zones)</div></div>
+        <div class="step"><small>Step 6</small><h3>Score and judge</h3><p>The same zones as the Scorecard: net margin 5% / 15%, ROE 8% / 15%, FCF margin 3% / 10%, price against value &minus;20% / +10%. Some sectors have their own zones; the <a href="4n-learn.html#rules" style="text-decoration:underline">Learn page</a> lists them all.</p><div class="eq">verdict = f(four zones)</div></div>
       </div>
       <div class="limits">
         <div><b>It reads the past</b><p>Strategy, management and competition are invisible to it.</p></div>
         <div><b>One model, one lens</b><p>A cash-flow model fits steady businesses best. Banks, insurers and early-stage companies need other tools.</p></div>
         <div><b>Simple on purpose</b><p>Equity and share count are held fixed in scenarios, and a margin change is passed straight to cash flow.</p></div>
-        <div><b>Foreign companies</b><p>Europe and Asia are read through US-listed shares (ASML, Novo Nordisk, SAP, Novartis, Shell, Alibaba, Sony, TSMC, Infosys). Statements in euros, kroner, yen, yuan or Taiwan dollars are converted to dollars at the latest rate, so a currency swing moves the estimate. Novartis, Shell and Infosys report in dollars.</p></div>
+        <div><b>Foreign companies</b><p>Europe and Asia are read through US-listed shares (ASML, Novo Nordisk, SAP, Novartis, Shell, Alibaba, Sony, TSMC, Infosys, AstraZeneca). Statements in euros, kroner, yen, yuan or Taiwan dollars are converted to dollars at the latest rate, so a currency swing moves the estimate. Novartis, Shell, Infosys and AstraZeneca report in dollars.</p></div>
         <div><b>Data has gaps</b><p>Figures come from a public data provider. Check anything important against the annual report.</p></div>
       </div>
       
@@ -1106,7 +1109,8 @@ L.score=function(c){var z=L.M.map(function(m){return L.zone(m,m.get(c),c)});
 L.verdict=function(c){var s=L.score(c),q=s.z[0]!=='r'&&s.z[1]!=='r'&&s.z[2]!=='r';
  if(s.n<4&&s.z[3]==null&&c.price!=null&&s.z.slice(0,3).every(Boolean))return{cls:'r',t:'Cash flow turns negative',p:'Free cash flow is below zero in this scenario, so the value estimate has nothing to work from. That is what a stress test is for: it shows how much cushion the business really has.'};
  if(s.n<4)return{cls:'',t:'Not enough data',p:'One of the four numbers is missing, so there is no verdict.'};
- if(q&&s.z[3]==='r')return{cls:'a',t:'Great business, demanding price',p:'The first three numbers are solid, but the price sits well above my estimate of value. One for the watchlist: the business is strong, so the question is the price.'};
+ if(q&&s.z[3]==='r'&&s.z.slice(0,3).filter(function(x){return x==='g'}).length<2)return{cls:'a',t:'Decent business, demanding price',p:'Nothing in the first three numbers is weak, but fewer than two are strong, and the price sits well above my estimate of value. That is a lot to pay for average figures.'};
+ if(q&&s.z[3]==='r')return{cls:'a',t:'Great business, demanding price',p:'At least two of the first three numbers are strong and none is weak, but the price sits well above my estimate of value. One for the watchlist: the business is strong, so the question is the price.'};
  if(s.z[3]==='g'&&L.flags(c).some(function(x){return x.c==='r'&&/^(Net margin|Return on equity)/.test(x.t)}))return{cls:'a',t:'Looks cheap, but is getting worse',p:'The price is below my estimate, yet profitability has been falling. Cheap can be a trap. Check why before treating it as a bargain.'};
  if(s.g>=3&&s.z[3]==='g')return{cls:'g',t:'Strong business at a fair price',p:'Quality and price line up with a margin of safety. This is the profile I look for.'};
  if(s.r>=2)return{cls:'r',t:'Weak on several fronts',p:'Two or more numbers fall in the red zone. I would need a clear reason to look further.'};
@@ -1133,9 +1137,26 @@ L.flags=function(c){var H=c.history||[],f=H[0],l=H[H.length-1],o=[];if(H.length<
  if(r!=null&&r<=-8)o.push({c:'r',t:'Return on equity fell '+Math.abs(r).toFixed(0)+' points in '+y+' years.'});
  if(m!=null&&m<=-5)o.push({c:'r',t:'Free cash flow margin fell '+Math.abs(m).toFixed(1)+' points. Check whether it is heavy investment or weaker earnings.'});
  var rv=f.revenue&&l.revenue?Math.pow(l.revenue/f.revenue,1/y)-1:null;if(rv!=null&&rv<.01)o.push({c:'a',t:'Sales are almost flat ('+(rv*100).toFixed(1)+'% a year). Growth above 5% in my estimate is not backed by the past.'});
- if(c.fcf_yield!=null&&c.fcf_yield<.02)o.push({c:'a',t:'Free cash flow yield is only '+(c.fcf_yield*100).toFixed(1)+'%. The price already counts on years of growth.'});
+ if(c.fcf_yield>0&&c.fcf_yield<.02)o.push({c:'a',t:'Free cash flow yield is only '+(c.fcf_yield*100).toFixed(1)+'%. The price already counts on years of growth.'});
  if(c.fcf_yield!=null&&c.fcf_yield>=.06)o.push({c:'g',t:'Free cash flow yield of '+(c.fcf_yield*100).toFixed(1)+'% is high. Check that it can last.'});
+
+ var a3=L.fcf3(c);if(a3>0&&l.fcf!=null&&l.fcf<=0)o.push({c:'r',t:'The latest free cash flow is negative ('+(l.fcf/1e9).toFixed(1)+' bn). The value estimate uses the three-year average, which hides it.'});
+ else if(a3>0&&l.fcf!=null&&l.fcf<.6*a3)o.push({c:'a',t:'The latest free cash flow is only '+(l.fcf/a3*100).toFixed(0)+'% of the three-year average behind my value estimate, so that estimate may be generous.'});
+ if(l.roe>=.75)o.push({c:'a',t:'A return on equity of '+(l.roe*100).toFixed(0)+'% says more about a very small equity base than about the business. Buybacks and debt can both cause it.'});
+ if(c.net_debt!=null&&c.ebitda>0){var nd=c.net_debt/c.ebitda;if(nd<=0)o.push({c:'g',t:'More cash and short-term investments than financial debt.'});else o.push({c:nd>3?'r':nd>2?'a':'g',t:'Net debt is '+nd.toFixed(1)+' times EBITDA.'+(nd>2?' Part of the return on equity comes from borrowing.':'')})}
+ if(L.IFRS.indexOf(c.symbol)>-1)o.push({c:'a',t:'Reports under IFRS. Lease repayments, and sometimes interest, sit outside operating cash flow, so free cash flow can look higher than at a US company.'});
+ var nt=L.NOTES[c.symbol];if(nt&&nt.fy===c.fiscal_year)o.push({c:'a',t:nt.t});
  return o};
+// Companies that file IFRS accounts (ASML and Alibaba use US GAAP).
+L.IFRS=['NVO','SONY','SAP','SHEL','NVS','TSM','INFY','AZN'];
+// One-off items checked by hand. A note only shows for the fiscal year it was written for.
+L.NOTES={KO:{fy:'2025-12-31',t:'2025 free cash flow (5.3 bn) includes a one-off 6.1 bn payment for the fairlife acquisition. Coca-Cola reports 11.4 bn without it, so my estimate is on the low side.'}};
+L.fcf3=function(c){var H=(c.history||[]).slice(-3).map(function(h){return h.fcf}).filter(function(v){return v!=null});return H.length?H.reduce(function(a,b){return a+b},0)/H.length:null};
+// Reverse DCF: yearly growth in free cash flow, for ten years, that makes value equal the price.
+L.implied=function(c){var f=L.fcf3(c),sh=c.shares_m*1e6,lo=-.3,hi=.6;if(!(f>0)||!sh||!c.price)return null;if(L.dcf(f,sh,lo)>c.price||L.dcf(f,sh,hi)<c.price)return null;
+ for(var i=0;i<50;i++){var m=(lo+hi)/2;if(L.dcf(f,sh,m)<c.price)lo=m;else hi=m}return(lo+hi)/2};
+L.salesG=function(c){var H=c.history||[],a=H[0],b=H[H.length-1];return H.length>2&&a.revenue>0&&b.revenue>0?Math.pow(b.revenue/a.revenue,1/(H.length-1))-1:null};
+L.sg=function(x,d){if(x==null)return'n/a';var s=L.pct(x,d==null?0:d);return(+s>0?'+':'')+(+s===0?s.replace('-',''):s)+'%'};
 L.dcf=function(fcf,shares,g,d,t){if(!fcf||fcf<=0||!shares)return null;g=g==null?D.assumptions.growth:g;d=d==null?D.assumptions.discount:d;t=t==null?D.assumptions.terminal:t;
  if(d<=t)return null;var pv=0;for(var i=1;i<=10;i++)pv+=fcf*Math.pow(1+g,i)/Math.pow(1+d,i);
  return(pv+fcf*Math.pow(1+g,10)*(1+t)/(d-t)/Math.pow(1+d,10))/shares};
@@ -1167,7 +1188,7 @@ L.cardSVG=function(c){var v=L.verdict(c),h=L.last(c),col={g:'#4fbf86',a:'#d7b46a
  out+='<text x="70" y="86" fill="#8a98ad" font-size="24" font-weight="600">4 NUMBERS</text><text x="70" y="160" fill="#edf1f7" font-size="64" font-weight="800" font-family="Archivo,Inter,Arial,sans-serif">'+esc(c.name)+'</text>';
  out+='<text x="70" y="200" fill="#8a98ad" font-size="24">'+esc(c.symbol||'')+(c.sector?' · '+esc(c.sector):'')+' · FY'+h.year+(c.price!=null?' · price '+L.money(c.price)+(c.price_date?' ('+esc(c.price_date)+')':''):'')+'</text>';
  out+='<rect x="70" y="236" width="1060" height="84" rx="18" fill="#10203a"/><rect x="70" y="236" width="10" height="84" rx="5" fill="'+col[v.cls]+'"/><text x="104" y="291" fill="#edf1f7" font-size="34" font-weight="800" font-family="Archivo,Inter,Arial,sans-serif">'+esc(v.t)+'</text>';
- L.M.forEach(function(m,i){var val=m.get(c),z=L.zone(m,val)||'',cx=70+i*270,r=m.max-m.min,f=val==null?0:Math.max(.04,Math.min(1,m.rev?1-((val-m.min)/r):(val-m.min)/r)),C2=2*Math.PI*52;
+ L.M.forEach(function(m,i){var val=m.get(c),q=L.mm(m,c),z=L.zone(m,val,c)||'',cx=70+i*270,r=q.max-q.min,f=val==null?0:Math.max(.04,Math.min(1,m.rev?1-((val-q.min)/r):(val-q.min)/r)),C2=2*Math.PI*52;
   out+='<rect x="'+cx+'" y="350" width="250" height="190" rx="22" fill="#0c1828"/><g transform="translate('+(cx+125)+',440)"><circle r="52" fill="none" stroke="#1c2f4d" stroke-width="12"/><circle r="52" fill="none" stroke="'+col[z]+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C2.toFixed(1)+'" stroke-dashoffset="'+(C2*(1-f)).toFixed(1)+'" transform="rotate(-90)"/><text y="9" text-anchor="middle" fill="#edf1f7" font-size="26" font-weight="800">'+(m.k==='pv'&&val>0?'+':'')+L.pct(val,0)+'%</text></g><text x="'+(cx+125)+'" y="522" text-anchor="middle" fill="#b9c4d4" font-size="20" font-weight="600">'+m.lab+'</text>'});
  out+='<text x="70" y="586" fill="#8a98ad" font-size="17">'+esc(c.src||('Source: '+(L.D.source||'public financial statements')+', prices '+(c.price_date||L.D.updated||'')))+'. Educational content; not financial advice.</text><text x="1130" y="586" text-anchor="end" fill="#d7b46a" font-size="19" font-weight="700">Angel Rabasa Carpio</text></svg>';
  return out};
@@ -1184,7 +1205,7 @@ L.scen=function(c,s){var H=c.history,h=L.last(c),T=L.D.assumptions.terminal,f3=H
  return{name:c.name,symbol:c.symbol,sector:c.sector,currency:c.currency,price:price,price_date:c.price_date,value_per_share:val,price_vs_value:val?price/val-1:null,fcf_yield:fcf/(price*sh),
   history:[{year:h.year,revenue:rev,fcf:fcf,net:ni/rev,roe:eq?ni/eq:null,fcf_margin:fcf/rev}]}};
 document.addEventListener('DOMContentLoaded',function(){try{var pd=D.companies.map(function(c){return c.price_date}).sort().pop(),age=pd?(Date.now()-new Date(pd).getTime())/864e5:0;
- if(age>10&&!(function(){try{return sessionStorage.getItem('n4stale')}catch(e){return 1}})()){var b=document.createElement('div');b.className='stale';b.setAttribute('role','status');b.innerHTML='<span>Prices are from '+pd+'. The weekly update has not run since. Check live prices before deciding.</span><button type="button" aria-label="Close">\u00d7</button>';b.querySelector('button').onclick=function(){b.remove();try{sessionStorage.setItem('n4stale','1')}catch(e){}};document.body.appendChild(b)}}catch(e){}
+ if(age>10&&!(function(){try{return sessionStorage.getItem('n4stale')}catch(e){return 1}})()){var b=document.createElement('div');b.className='stale';b.setAttribute('role','status');b.innerHTML='<span>Prices are from '+pd+'. The automatic update has not run since. Check live prices before deciding.</span><button type="button" aria-label="Close">\u00d7</button>';b.querySelector('button').onclick=function(){b.remove();try{sessionStorage.setItem('n4stale','1')}catch(e){}};document.body.appendChild(b)}}catch(e){}
 var fdl=document.getElementById('fdials');if(fdl&&D.companies.length){var bs=D.companies.slice().sort(function(a,b){var A=L.score(a),B=L.score(b);return(B.g-B.r)-(A.g-A.r)})[0];fdl.innerHTML=L.M.map(function(m){return L.dial(m,m.get(bs),bs)}).join('')}var fd=document.getElementById('fdate');if(fd&&D.updated)fd.textContent=D.updated;var fs=document.getElementById('fsrc');if(fs&&D.source)fs.textContent=D.source;var p=location.pathname.split('/').pop().replace('.html','')||'4-numeros';[].forEach.call(document.querySelectorAll('.nav a[data-p],.subnav a[data-p]'),function(a){if(a.dataset.p===p)a.setAttribute('aria-current','page')});[].forEach.call(document.querySelectorAll('.nxg a[data-p]'),function(a){if(a.dataset.p===p)a.hidden=true})});
 })();
 

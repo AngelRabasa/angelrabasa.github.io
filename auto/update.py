@@ -118,6 +118,17 @@ def dcf(fcf0, shares):
     return (pv + tv) / shares
 
 
+def leverage(inc0, bal0, fx=1.0):
+    """Deuda financiera neta y EBITDA, en USD. None si el proveedor no da el dato."""
+    debt = f(bal0.get("shortLongTermDebtTotal"))
+    cash = f(bal0.get("cashAndShortTermInvestments"))
+    if cash is None:
+        cash = f(bal0.get("cashAndCashEquivalentsAtCarryingValue"))
+    ebitda = f(inc0.get("ebitda"))
+    return dict(net_debt=(debt - cash) * fx if debt is not None and cash is not None else None,
+                ebitda=ebitda * fx if ebitda is not None else None)
+
+
 def compute(sym, name, sector, inc, bal, cfs, quote, fx=1.0, ratio=1, region="United States"):
     # fx: moneda de los estados -> USD (el ADR cotiza en USD). ratio: acciones de los estados por ADR (Alpha Vantage ya da las acciones en equivalentes de ADR, así que casi siempre 1).
     I, B, C = inc["annualReports"], bal["annualReports"], cfs["annualReports"]
@@ -153,7 +164,7 @@ def compute(sym, name, sector, inc, bal, cfs, quote, fx=1.0, ratio=1, region="Un
         fcf_yield=last["fcf"] / mcap if mcap and last["fcf"] is not None else None,
         value_per_share=value,
         price_vs_value=price / value - 1 if value and price else None,
-        history=hist)
+        history=hist, **leverage(I[0], B[0], fx))
 
 
 def full():
@@ -334,6 +345,13 @@ def filings():
             newest = inc["annualReports"][0]["fiscalDateEnding"]
             state[sym] = today
             if newest <= by[sym]["fiscal_year"]:
+                if "net_debt" not in by[sym]:                    # empresas cargadas antes de guardar la deuda
+                    if used + 1 > BUDGET:
+                        state[sym] = ""; print("PENDIENTE deuda", sym); continue
+                    b0 = get("BALANCE_SHEET", sym, key)["annualReports"][0]; used += 1
+                    if b0["fiscalDateEnding"] == by[sym]["fiscal_year"] == newest:
+                        by[sym].update(leverage(inc["annualReports"][0], b0, by[sym].get("fx") or 1.0))
+                        print("DEUDA", sym)
                 print("=  ", sym, "al día", newest); continue
             cur = inc["annualReports"][0].get("reportedCurrency", "USD")
             cost = CHECK_COST_FULL + (0 if cur == "USD" else 1)

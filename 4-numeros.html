@@ -13,11 +13,14 @@
 <style>@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-standard-normal.woff2) format("woff2")}</style>
 <script>addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a)try{sessionStorage.setItem("n4vt",e.clientX+","+e.clientY)}catch(_){}},true);addEventListener("pagereveal",function(){try{var v=(sessionStorage.getItem("n4vt")||"").split(",");if(v.length===2){document.documentElement.style.setProperty("--vx",v[0]+"px");document.documentElement.style.setProperty("--vy",v[1]+"px")}}catch(_){}});</script>
 
-<meta name="description" content="Margins, return on equity, free cash flow and price against value. A free scorecard that refreshes every week.">
+<meta name="description" content="Margins, return on equity, free cash flow and price against value. A free scorecard, with prices refreshed every weekday.">
+<link rel="canonical" href="https://angelrabasa.github.io/4-numeros.html">
+<meta name="author" content="Angel Rabasa Carpio">
 <meta property="og:url" content="https://angelrabasa.github.io/4-numeros.html">
 <meta property="og:title" content="4 Numbers · Company scorecard · Angel Rabasa Carpio">
-<meta property="og:description" content="Margins, return on equity, free cash flow and price against value. A free scorecard that refreshes every week.">
+<meta property="og:description" content="Margins, return on equity, free cash flow and price against value. A free scorecard, with prices refreshed every weekday.">
 <meta property="og:image" content="https://angelrabasa.github.io/og/4-numeros.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"4 Numbers","url":"https://angelrabasa.github.io/4-numeros.html","description":"A company scorecard: margins, return on equity, free cash flow and price against value.","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Angel Rabasa Carpio","sameAs":["https://www.linkedin.com/in/angelrabasa/"]}}</script>
 <title>4 Numbers · Company scorecard</title>
 <style>
 /* Navy and brass: navy grounds that step one tone per section, brass for the one action and the figures that matter. */
@@ -604,6 +607,28 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:4px solid var(--accent)}
 .pick .cty{margin:-4px 0 0;font-size:13px;color:var(--ink-3)}
 .pick .mk{font:700 15px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* home: verdict in the dials panel, card figures, filters, author */
+.dials .hv{grid-column:1/-1;margin:0;padding:14px 18px;background:var(--field-1)}.dials .hv b{font-size:19px}
+.dials .hd{display:contents}
+.pick .q4{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:6px;margin:0}
+.pick .q4 dt{font-size:12.5px;color:var(--ink-3)}
+.pick .q4 dd{margin:3px 0 0;font:700 15px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;border-top:4px solid var(--line);padding-top:6px}
+.pick .q4 dd.g{border-color:var(--up)}.pick .q4 dd.a{border-color:var(--mid)}.pick .q4 dd.r{border-color:var(--down)}
+.pick{align-content:start}.pick .vt{font:700 16px/1.3 var(--sans);color:var(--ink)}
+.pick .mk,.pick .nd{font-size:14px;line-height:1.45}.pick .nd b{color:var(--ink)}
+.pbar{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:20px}.pbar .segs{margin-top:0}
+.pbar label{display:flex;align-items:center;gap:8px;font:600 14px var(--sans);color:var(--ink-3)}
+.pbar select{height:44px;max-width:100%;border-radius:999px;border:1.5px solid var(--line);background:var(--field-1);color:var(--ink);font:600 14px var(--sans);padding:0 14px}
+.pbar select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#pcount{font-size:14px;color:var(--ink-3)}
+.picks .none{grid-column:1/-1;color:var(--ink-2)}
+.pmore{margin-top:24px;text-align:center}.pnote{margin-top:18px}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px)}
+.about p{font-size:18px;color:var(--ink-2);max-width:56ch}.about p+p{margin-top:12px}.about .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+@media (max-width:560px){.pbar label{flex:1 1 100%;justify-content:space-between;min-width:0}.pbar select{flex:0 0 230px;width:230px}}
+.lk{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -631,6 +656,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   </nav>
 </header>
 
+<noscript><p style="padding:20px;text-align:center">This site calculates everything in your browser, so it needs JavaScript turned on.</p></noscript>
 <main id="top">
   <section class="n4h gut">
     <div class="wrap hub">
@@ -658,9 +684,14 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   <section class="sec2 alt gut" id="reads">
     <div class="wrap">
       <h2>Latest reads</h2>
-      <p class="sub">Sixteen large companies from three regions and many sectors. Each gets four dots, one per number. Green is strong, amber is fair, red is weak. Click a card for the full scorecard.</p>
-      <div class="segs" id="area" role="group" aria-label="Filter by region"></div>
+      <p class="sub"><span id="ncomp">Large</span> companies from the Americas, Europe and Asia. Green is strong, amber is fair, red is weak. Click a card for the full scorecard.</p>
+      <div class="pbar"><div class="segs" id="area" role="group" aria-label="Filter by region"></div>
+        <label>Verdict <select id="fv"></select></label>
+        <label>Sort by <select id="fs"><option value="pv">Cheapest vs my value</option><option value="score">Quality (best first)</option><option value="g">Growth the price needs</option><option value="cap">Market cap</option><option value="name">Name A–Z</option></select></label>
+        <span id="pcount" role="status" aria-live="polite"></span></div>
       <div class="picks" id="picks"></div>
+      <div class="pmore"><button class="btn line" id="more" type="button"></button></div>
+      <p class="fine pnote">&ldquo;Price needs&rdquo; is the yearly growth in free cash flow, for ten years, that would justify today&rsquo;s price at a 9% discount rate. Compare it with how fast sales have really grown.</p>
     </div>
   </section>
 
@@ -682,10 +713,19 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
       <h2>Built to be checked</h2>
       <div class="trust">
         <div><b>Public statements</b><p>Income statement, balance sheet and cash flow of each company, from <span id="src">a market data provider</span>.</p></div>
-        <div><b>Refreshed weekly</b><p>A script reloads the data every Monday and rebuilds the page. The date is always shown.</p></div>
-        <div><b>Assumptions in the open</b><p>The value estimate and every colour threshold are written down on the Learn page.</p></div>
+        <div><b>Refreshed every weekday</b><p>A script reloads prices after the US close, Monday to Friday, and looks for new annual accounts on Saturdays. The date is always shown.</p></div>
+        <div><b>Assumptions in the open</b><p>The value estimate and every colour threshold are written down on the <a class="lk" href="4n-learn.html#rules">Learn page</a>.</p></div>
         <div><b>Honest about limits</b><p>It is a screen, not advice. It reads the past and cannot see strategy, management or risk.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec2 gut" id="about">
+    <div class="wrap about">
+      <h2>Who is behind it</h2>
+      <div><p>I am Angel Rabasa Carpio. I built 4 Numbers to show how I read a company: start from the annual accounts, state every assumption, and let anyone check the result.</p>
+      <p>If a figure looks wrong, or you would read a company differently, I want to hear it.</p>
+      <div class="row"><a class="btn fill" href="https://www.linkedin.com/in/angelrabasa/" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="btn line" href="#contact">Other ways to reach me</a></div></div>
     </div>
   </section>
 </main>
@@ -915,7 +955,8 @@ L.score=function(c){var z=L.M.map(function(m){return L.zone(m,m.get(c),c)});
 L.verdict=function(c){var s=L.score(c),q=s.z[0]!=='r'&&s.z[1]!=='r'&&s.z[2]!=='r';
  if(s.n<4&&s.z[3]==null&&c.price!=null&&s.z.slice(0,3).every(Boolean))return{cls:'r',t:'Cash flow turns negative',p:'Free cash flow is below zero in this scenario, so the value estimate has nothing to work from. That is what a stress test is for: it shows how much cushion the business really has.'};
  if(s.n<4)return{cls:'',t:'Not enough data',p:'One of the four numbers is missing, so there is no verdict.'};
- if(q&&s.z[3]==='r')return{cls:'a',t:'Great business, demanding price',p:'The first three numbers are solid, but the price sits well above my estimate of value. One for the watchlist: the business is strong, so the question is the price.'};
+ if(q&&s.z[3]==='r'&&s.z.slice(0,3).filter(function(x){return x==='g'}).length<2)return{cls:'a',t:'Decent business, demanding price',p:'Nothing in the first three numbers is weak, but fewer than two are strong, and the price sits well above my estimate of value. That is a lot to pay for average figures.'};
+ if(q&&s.z[3]==='r')return{cls:'a',t:'Great business, demanding price',p:'At least two of the first three numbers are strong and none is weak, but the price sits well above my estimate of value. One for the watchlist: the business is strong, so the question is the price.'};
  if(s.z[3]==='g'&&L.flags(c).some(function(x){return x.c==='r'&&/^(Net margin|Return on equity)/.test(x.t)}))return{cls:'a',t:'Looks cheap, but is getting worse',p:'The price is below my estimate, yet profitability has been falling. Cheap can be a trap. Check why before treating it as a bargain.'};
  if(s.g>=3&&s.z[3]==='g')return{cls:'g',t:'Strong business at a fair price',p:'Quality and price line up with a margin of safety. This is the profile I look for.'};
  if(s.r>=2)return{cls:'r',t:'Weak on several fronts',p:'Two or more numbers fall in the red zone. I would need a clear reason to look further.'};
@@ -942,9 +983,26 @@ L.flags=function(c){var H=c.history||[],f=H[0],l=H[H.length-1],o=[];if(H.length<
  if(r!=null&&r<=-8)o.push({c:'r',t:'Return on equity fell '+Math.abs(r).toFixed(0)+' points in '+y+' years.'});
  if(m!=null&&m<=-5)o.push({c:'r',t:'Free cash flow margin fell '+Math.abs(m).toFixed(1)+' points. Check whether it is heavy investment or weaker earnings.'});
  var rv=f.revenue&&l.revenue?Math.pow(l.revenue/f.revenue,1/y)-1:null;if(rv!=null&&rv<.01)o.push({c:'a',t:'Sales are almost flat ('+(rv*100).toFixed(1)+'% a year). Growth above 5% in my estimate is not backed by the past.'});
- if(c.fcf_yield!=null&&c.fcf_yield<.02)o.push({c:'a',t:'Free cash flow yield is only '+(c.fcf_yield*100).toFixed(1)+'%. The price already counts on years of growth.'});
+ if(c.fcf_yield>0&&c.fcf_yield<.02)o.push({c:'a',t:'Free cash flow yield is only '+(c.fcf_yield*100).toFixed(1)+'%. The price already counts on years of growth.'});
  if(c.fcf_yield!=null&&c.fcf_yield>=.06)o.push({c:'g',t:'Free cash flow yield of '+(c.fcf_yield*100).toFixed(1)+'% is high. Check that it can last.'});
+
+ var a3=L.fcf3(c);if(a3>0&&l.fcf!=null&&l.fcf<=0)o.push({c:'r',t:'The latest free cash flow is negative ('+(l.fcf/1e9).toFixed(1)+' bn). The value estimate uses the three-year average, which hides it.'});
+ else if(a3>0&&l.fcf!=null&&l.fcf<.6*a3)o.push({c:'a',t:'The latest free cash flow is only '+(l.fcf/a3*100).toFixed(0)+'% of the three-year average behind my value estimate, so that estimate may be generous.'});
+ if(l.roe>=.75)o.push({c:'a',t:'A return on equity of '+(l.roe*100).toFixed(0)+'% says more about a very small equity base than about the business. Buybacks and debt can both cause it.'});
+ if(c.net_debt!=null&&c.ebitda>0){var nd=c.net_debt/c.ebitda;if(nd<=0)o.push({c:'g',t:'More cash and short-term investments than financial debt.'});else o.push({c:nd>3?'r':nd>2?'a':'g',t:'Net debt is '+nd.toFixed(1)+' times EBITDA.'+(nd>2?' Part of the return on equity comes from borrowing.':'')})}
+ if(L.IFRS.indexOf(c.symbol)>-1)o.push({c:'a',t:'Reports under IFRS. Lease repayments, and sometimes interest, sit outside operating cash flow, so free cash flow can look higher than at a US company.'});
+ var nt=L.NOTES[c.symbol];if(nt&&nt.fy===c.fiscal_year)o.push({c:'a',t:nt.t});
  return o};
+// Companies that file IFRS accounts (ASML and Alibaba use US GAAP).
+L.IFRS=['NVO','SONY','SAP','SHEL','NVS','TSM','INFY','AZN'];
+// One-off items checked by hand. A note only shows for the fiscal year it was written for.
+L.NOTES={KO:{fy:'2025-12-31',t:'2025 free cash flow (5.3 bn) includes a one-off 6.1 bn payment for the fairlife acquisition. Coca-Cola reports 11.4 bn without it, so my estimate is on the low side.'}};
+L.fcf3=function(c){var H=(c.history||[]).slice(-3).map(function(h){return h.fcf}).filter(function(v){return v!=null});return H.length?H.reduce(function(a,b){return a+b},0)/H.length:null};
+// Reverse DCF: yearly growth in free cash flow, for ten years, that makes value equal the price.
+L.implied=function(c){var f=L.fcf3(c),sh=c.shares_m*1e6,lo=-.3,hi=.6;if(!(f>0)||!sh||!c.price)return null;if(L.dcf(f,sh,lo)>c.price||L.dcf(f,sh,hi)<c.price)return null;
+ for(var i=0;i<50;i++){var m=(lo+hi)/2;if(L.dcf(f,sh,m)<c.price)lo=m;else hi=m}return(lo+hi)/2};
+L.salesG=function(c){var H=c.history||[],a=H[0],b=H[H.length-1];return H.length>2&&a.revenue>0&&b.revenue>0?Math.pow(b.revenue/a.revenue,1/(H.length-1))-1:null};
+L.sg=function(x,d){if(x==null)return'n/a';var s=L.pct(x,d==null?0:d);return(+s>0?'+':'')+(+s===0?s.replace('-',''):s)+'%'};
 L.dcf=function(fcf,shares,g,d,t){if(!fcf||fcf<=0||!shares)return null;g=g==null?D.assumptions.growth:g;d=d==null?D.assumptions.discount:d;t=t==null?D.assumptions.terminal:t;
  if(d<=t)return null;var pv=0;for(var i=1;i<=10;i++)pv+=fcf*Math.pow(1+g,i)/Math.pow(1+d,i);
  return(pv+fcf*Math.pow(1+g,10)*(1+t)/(d-t)/Math.pow(1+d,10))/shares};
@@ -976,7 +1034,7 @@ L.cardSVG=function(c){var v=L.verdict(c),h=L.last(c),col={g:'#4fbf86',a:'#d7b46a
  out+='<text x="70" y="86" fill="#8a98ad" font-size="24" font-weight="600">4 NUMBERS</text><text x="70" y="160" fill="#edf1f7" font-size="64" font-weight="800" font-family="Archivo,Inter,Arial,sans-serif">'+esc(c.name)+'</text>';
  out+='<text x="70" y="200" fill="#8a98ad" font-size="24">'+esc(c.symbol||'')+(c.sector?' · '+esc(c.sector):'')+' · FY'+h.year+(c.price!=null?' · price '+L.money(c.price)+(c.price_date?' ('+esc(c.price_date)+')':''):'')+'</text>';
  out+='<rect x="70" y="236" width="1060" height="84" rx="18" fill="#10203a"/><rect x="70" y="236" width="10" height="84" rx="5" fill="'+col[v.cls]+'"/><text x="104" y="291" fill="#edf1f7" font-size="34" font-weight="800" font-family="Archivo,Inter,Arial,sans-serif">'+esc(v.t)+'</text>';
- L.M.forEach(function(m,i){var val=m.get(c),z=L.zone(m,val)||'',cx=70+i*270,r=m.max-m.min,f=val==null?0:Math.max(.04,Math.min(1,m.rev?1-((val-m.min)/r):(val-m.min)/r)),C2=2*Math.PI*52;
+ L.M.forEach(function(m,i){var val=m.get(c),q=L.mm(m,c),z=L.zone(m,val,c)||'',cx=70+i*270,r=q.max-q.min,f=val==null?0:Math.max(.04,Math.min(1,m.rev?1-((val-q.min)/r):(val-q.min)/r)),C2=2*Math.PI*52;
   out+='<rect x="'+cx+'" y="350" width="250" height="190" rx="22" fill="#0c1828"/><g transform="translate('+(cx+125)+',440)"><circle r="52" fill="none" stroke="#1c2f4d" stroke-width="12"/><circle r="52" fill="none" stroke="'+col[z]+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C2.toFixed(1)+'" stroke-dashoffset="'+(C2*(1-f)).toFixed(1)+'" transform="rotate(-90)"/><text y="9" text-anchor="middle" fill="#edf1f7" font-size="26" font-weight="800">'+(m.k==='pv'&&val>0?'+':'')+L.pct(val,0)+'%</text></g><text x="'+(cx+125)+'" y="522" text-anchor="middle" fill="#b9c4d4" font-size="20" font-weight="600">'+m.lab+'</text>'});
  out+='<text x="70" y="586" fill="#8a98ad" font-size="17">'+esc(c.src||('Source: '+(L.D.source||'public financial statements')+', prices '+(c.price_date||L.D.updated||'')))+'. Educational content; not financial advice.</text><text x="1130" y="586" text-anchor="end" fill="#d7b46a" font-size="19" font-weight="700">Angel Rabasa Carpio</text></svg>';
  return out};
@@ -993,7 +1051,7 @@ L.scen=function(c,s){var H=c.history,h=L.last(c),T=L.D.assumptions.terminal,f3=H
  return{name:c.name,symbol:c.symbol,sector:c.sector,currency:c.currency,price:price,price_date:c.price_date,value_per_share:val,price_vs_value:val?price/val-1:null,fcf_yield:fcf/(price*sh),
   history:[{year:h.year,revenue:rev,fcf:fcf,net:ni/rev,roe:eq?ni/eq:null,fcf_margin:fcf/rev}]}};
 document.addEventListener('DOMContentLoaded',function(){try{var pd=D.companies.map(function(c){return c.price_date}).sort().pop(),age=pd?(Date.now()-new Date(pd).getTime())/864e5:0;
- if(age>10&&!(function(){try{return sessionStorage.getItem('n4stale')}catch(e){return 1}})()){var b=document.createElement('div');b.className='stale';b.setAttribute('role','status');b.innerHTML='<span>Prices are from '+pd+'. The weekly update has not run since. Check live prices before deciding.</span><button type="button" aria-label="Close">\u00d7</button>';b.querySelector('button').onclick=function(){b.remove();try{sessionStorage.setItem('n4stale','1')}catch(e){}};document.body.appendChild(b)}}catch(e){}
+ if(age>10&&!(function(){try{return sessionStorage.getItem('n4stale')}catch(e){return 1}})()){var b=document.createElement('div');b.className='stale';b.setAttribute('role','status');b.innerHTML='<span>Prices are from '+pd+'. The automatic update has not run since. Check live prices before deciding.</span><button type="button" aria-label="Close">\u00d7</button>';b.querySelector('button').onclick=function(){b.remove();try{sessionStorage.setItem('n4stale','1')}catch(e){}};document.body.appendChild(b)}}catch(e){}
 var fdl=document.getElementById('fdials');if(fdl&&D.companies.length){var bs=D.companies.slice().sort(function(a,b){var A=L.score(a),B=L.score(b);return(B.g-B.r)-(A.g-A.r)})[0];fdl.innerHTML=L.M.map(function(m){return L.dial(m,m.get(bs),bs)}).join('')}var fd=document.getElementById('fdate');if(fd&&D.updated)fd.textContent=D.updated;var fs=document.getElementById('fsrc');if(fs&&D.source)fs.textContent=D.source;var p=location.pathname.split('/').pop().replace('.html','')||'4-numeros';[].forEach.call(document.querySelectorAll('.nav a[data-p],.subnav a[data-p]'),function(a){if(a.dataset.p===p)a.setAttribute('aria-current','page')});[].forEach.call(document.querySelectorAll('.nxg a[data-p]'),function(a){if(a.dataset.p===p)a.hidden=true})});
 })();
 
@@ -1004,17 +1062,42 @@ document.getElementById('stamp').textContent=L.stamp();
 document.getElementById('src').textContent=L.D.source;
 var best=C.slice().sort(function(a,b){var A=L.score(a),B=L.score(b);return(B.g-B.r)-(A.g-A.r)})[0];
 var A=L.D.assumptions,st={dr:0,dp:0};
-function dials(){var sc=L.scen(best,{dr:st.dr,dm:0,dp:st.dp,g:A.growth,d:A.discount}),b0=L.scen(best,{dr:0,dm:0,dp:0,g:A.growth,d:A.discount});
- document.getElementById('dials').innerHTML='<p class="dh">Try it on <b>'+best.name+'</b> \u00b7 FY'+L.last(best).year+'</p>'+L.M.map(function(m){var x=m.get(sc),y=m.get(b0),dl=(x-y)*100,good=m.rev?dl<0:dl>0,cl=Math.abs(dl)<.05?'fl':(good?'up':'dn');
-  return L.dial(m,x,best).replace('</small></div>','</small><span class="dl '+cl+'">'+(Math.abs(dl)<.05?'':(dl>0?'\u25b2 +':'\u25bc ')+Math.abs(dl).toFixed(1)+' pts')+'</span></div>')}).join('')+
- '<div class="mini"><label>Sales <output>'+(st.dr>0?'+':'')+Math.round(st.dr*100)+'%</output><input type="range" id="hs" min="-40" max="40" step="1" value="'+Math.round(st.dr*100)+'" aria-label="Change in sales"></label><label>Share price <output>'+(st.dp>0?'+':'')+Math.round(st.dp*100)+'%</output><input type="range" id="hp" min="-60" max="80" step="1" value="'+Math.round(st.dp*100)+'" aria-label="Change in share price"></label></div>';
- ['hs','hp'].forEach(function(id){var el=document.getElementById(id);el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');el.addEventListener('input',function(){st[id==='hs'?'dr':'dp']=this.value/100;var pos=this.selectionStart;dials();document.getElementById(id).focus()})})}
+var host=document.getElementById('dials');host.removeAttribute('aria-live');
+host.innerHTML='<p class="dh">Try it on <b>'+best.name+'</b> \u00b7 FY'+L.last(best).year+'</p><div class="hd" id="hd"></div><div class="verdict hv" id="hv" role="status" aria-live="polite"></div>'+
+ '<div class="mini"><label>Sales <output id="hso"></output><input type="range" id="hs" min="-40" max="40" step="1" value="0" aria-label="Change in sales"></label><label>Share price <output id="hpo"></output><input type="range" id="hp" min="-60" max="80" step="1" value="0" aria-label="Change in share price"></label></div>';
+var hd=document.getElementById('hd'),hv=document.getElementById('hv'),b0=L.scen(best,{dr:0,dm:0,dp:0,g:A.growth,d:A.discount});
+// Only the dials and the verdict are redrawn. The sliders stay in place, or the browser drops the drag.
+function dials(){var sc=L.scen(best,{dr:st.dr,dm:0,dp:st.dp,g:A.growth,d:A.discount}),v=L.verdict(sc);
+ hd.innerHTML=L.M.map(function(m){var x=m.get(sc),y=m.get(b0),dl=(x-y)*100,good=m.rev?dl<0:dl>0,cl=Math.abs(dl)<.05?'fl':(good?'up':'dn');
+  return L.dial(m,x,best).replace('</small></div>','</small><span class="dl '+cl+'">'+(Math.abs(dl)<.05?'':(dl>0?'\u25b2 +':'\u25bc ')+Math.abs(dl).toFixed(1)+' pts')+'</span></div>')}).join('');
+ var vh='<b>'+v.t+'</b>';if(hv.innerHTML!==vh){hv.innerHTML=vh;hv.className='verdict hv '+v.cls}
+ ['hs','hp'].forEach(function(id){var el=document.getElementById(id);el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');document.getElementById(id+'o').textContent=(el.value>0?'+':'')+el.value+'%'})}
+['hs','hp'].forEach(function(id){document.getElementById(id).addEventListener('input',function(){st[id==='hs'?'dr':'dp']=this.value/100;dials()})});
 dials();
-function pick(c){var s=L.score(c),v=L.verdict(c);
- return'<a class="pick '+s.cls+'" data-area="'+L.area(c)+'" href="4n-scorecard.html#'+c.symbol+'"><small>'+c.symbol+' \u00b7 '+(c.sector||'')+'</small><h3>'+c.name+'</h3><p class="cty">'+(c.region||'')+'</p><div class="dots" aria-hidden="true">'+s.z.map(function(z){return'<i class="'+(z||'n')+'"></i>'}).join('')+'</div><p class="mk">'+L.money(c.price)+' '+c.currency+' \u00b7 '+(c.market_cap_b==null?'':L.cap(c.market_cap_b)+' cap')+(c.change_pct==null?'':' \u00b7 '+(c.change_pct>=0?'+':'')+c.change_pct.toFixed(2)+'% on '+L.sd(c.price_date))+'</p><p><b>'+v.t+'.</b></p><p>Margin '+L.pct(L.M[0].get(c),0)+'% \u00b7 ROE '+L.pct(L.M[1].get(c),0)+'% \u00b7 Price '+(L.M[3].get(c)>0?'+':'')+L.pct(L.M[3].get(c),0)+'% vs value</p>'+L.sinceHTML(c)+'</a>'}
-document.getElementById('picks').innerHTML=C.map(pick).join('');
-var wl=C.filter(function(c){return L.watch.has(c.symbol)});if(wl.length){var ml=document.getElementById('mylist');ml.hidden=false;document.getElementById('mypicks').innerHTML=wl.map(pick).join('')}
-L.areaBar(document.getElementById('area'),document.getElementById('picks'));
+var ZN={g:'strong',a:'fair',r:'weak'};
+function pick(c){var s=L.score(c),v=L.verdict(c),r=L.range(c),im=L.implied(c),sg=L.salesG(c);
+ return'<a class="pick '+s.cls+'" href="4n-scorecard.html#'+c.symbol+'"><small>'+c.symbol+' \u00b7 '+(c.sector||'')+' \u00b7 '+(c.region||'')+'</small><h3>'+c.name+'</h3><p class="vt">'+v.t+'</p>'+
+ '<dl class="q4">'+L.M.map(function(m,i){var x=m.get(c),z=s.z[i];return'<div><dt>'+m.short+'</dt><dd class="'+(z||'')+'">'+(m.k==='pv'?L.sg(x):L.pct(x,0)+'%')+'<span class="vh2"> '+(ZN[z]||'no data')+'</span></dd></div>'}).join('')+'</dl>'+
+ '<p class="mk">'+L.money(c.price)+' '+c.currency+(c.market_cap_b==null?'':' \u00b7 '+L.cap(c.market_cap_b)+' cap')+(r?'<br>My value: '+r.lo.toFixed(0)+' to '+r.hi.toFixed(0)+' '+c.currency:'')+'</p>'+
+ (im==null?'':'<p class="nd">Price needs <b>'+L.sg(im)+' a year</b>'+(sg==null?'':'<br>Sales grew '+L.sg(sg)+' a year')+'</p>')+L.sinceHTML(c)+'</a>'}
+document.getElementById('ncomp').textContent=C.length+' large';
+var $=function(i){return document.getElementById(i)},F={area:'All',v:'',s:'pv',all:false},N0=8,vs={};
+C.forEach(function(c){vs[L.verdict(c).t]=(vs[L.verdict(c).t]||0)+1});
+$('fv').innerHTML='<option value="">All verdicts</option>'+Object.keys(vs).sort().map(function(t){return'<option value="'+t+'">'+t+' ('+vs[t]+')</option>'}).join('');
+$('area').innerHTML=['All','Americas','Europe','Asia'].map(function(a){return'<button type="button" class="seg" data-a="'+a+'">'+a+'</button>'}).join('');
+function nz(x,d){return x==null?d:x}
+var ORD={pv:function(a,b){return nz(a.price_vs_value,1e9)-nz(b.price_vs_value,1e9)},g:function(a,b){return nz(L.implied(a),1e9)-nz(L.implied(b),1e9)},cap:function(a,b){return nz(b.market_cap_b,0)-nz(a.market_cap_b,0)},
+ name:function(a,b){return a.name.localeCompare(b.name)},score:function(a,b){var x=L.score(a),y=L.score(b);return(y.g-y.r)-(x.g-x.r)||ORD.pv(a,b)}};
+function list(){var r=C.filter(function(c){return(F.area==='All'||L.area(c)===F.area)&&(!F.v||L.verdict(c).t===F.v)}).sort(ORD[F.s]),show=F.all?r:r.slice(0,N0);
+ $('picks').innerHTML=show.map(pick).join('')||'<p class="none">No company matches both filters.</p>';
+ $('pcount').textContent='Showing '+show.length+' of '+r.length;
+ $('more').hidden=r.length<=N0;$('more').textContent=F.all?'Show fewer':'Show all '+r.length;$('more').setAttribute('aria-expanded',F.all);
+ [].forEach.call($('area').children,function(b){b.setAttribute('aria-pressed',b.dataset.a===F.area)})}
+$('area').addEventListener('click',function(e){var b=e.target.closest('.seg');if(b){F.area=b.dataset.a;list()}});
+$('fv').onchange=function(){F.v=this.value;list()};$('fs').onchange=function(){F.s=this.value;list()};
+$('more').onclick=function(){F.all=!F.all;list();if(!F.all)$('reads').scrollIntoView()};
+list();
+var wl=C.filter(function(c){return L.watch.has(c.symbol)});if(wl.length){$('mylist').hidden=false;$('mypicks').innerHTML=wl.map(pick).join('')}
 })();
 </script>
 </body>
